@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <!-- Footer Fragment -->
+    <footer th:fragment="footer" class="footer mt-auto py-4 bg-dark text-light">
+      <div class="container">
+        <div class="row">
+          <!-- Brand & Description -->
+          <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
+            <h5 class="mb-3">
+              <i class="bi bi-fire text-danger me-2"></i>
+              Roasted Arena
+            </h5>
+            <p class="text-white mb-3">
+              Get honest feedback on your creations. Whether you need a roasting
+              or a toasting, we've got you covered!
+            </p>
+            <div class="d-flex gap-3">
+              <a href="#" class="text-light fs-5" title="Twitter">
+                <i class="bi bi-twitter"></i>
+              </a>
+              <a
+                href="https://github.com/BPSDMP-Komdigi-Jogja-Bootcamp-Java"
+                class="text-light fs-5"
+                title="GitHub"
+                target="_blank"
+              >
+                <i class="bi bi-github"></i>
+              </a>
+              <a href="#" class="text-light fs-5" title="LinkedIn">
+                <i class="bi bi-linkedin"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="col-lg-2 col-md-6 mb-4 mb-lg-0">
+            <h6 class="mb-3">Quick Links</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <a
+                  th:href="@{/}"
+                  class="text-white text-decoration-none hover-link"
+                >
+                  <i class="bi bi-chevron-right small me-1"></i> Home
+                </a>
+              </li>
+              <li class="mb-2">
+                <a
+                  th:href="@{/creations}"
+                  class="text-white text-decoration-none hover-link"
+                >
+                  <i class="bi bi-chevron-right small me-1"></i> Browse
+                </a>
+              </li>
+              <li class="mb-2">
+                <a
+                  th:href="@{/creations/new}"
+                  class="text-white text-decoration-none hover-link"
+                >
+                  <i class="bi bi-chevron-right small me-1"></i> Submit
+                </a>
+              </li>
+              <li class="mb-2">
+                <a
+                  th:href="@{/about}"
+                  class="text-white text-decoration-none hover-link"
+                >
+                  <i class="bi bi-chevron-right small me-1"></i> About
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Feedback Types -->
+          <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+            <h6 class="mb-3">Feedback Types</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <span class="badge bg-danger-soft">
+                  <i class="bi bi-fire"></i> Roasting
+                </span>
+                <small class="text-white d-block mt-1">
+                  Honest, critical feedback
+                </small>
+              </li>
+              <li class="mb-2">
+                <span class="badge bg-success-soft">
+                  <i class="bi bi-emoji-smile"></i> Toasting
+                </span>
+                <small class="text-white d-block mt-1">
+                  Positive encouragement
+                </small>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Statistics -->
+          <div class="col-lg-3 col-md-6">
+            <h6 class="mb-3">Community Stats</h6>
+            <ul class="list-unstyled">
+              <li class="mb-2 text-white">
+                <i class="bi bi-collection text-primary me-2"></i>
+                <span id="total-creations">100+</span> Creations
+              </li>
+              <li class="mb-2 text-white">
+                <i class="bi bi-chat-dots text-info me-2"></i>
+                <span id="total-feedbacks">1000+</span> Feedbacks
+              </li>
+              <li class="mb-2 text-white">
+                <i class="bi bi-people text-success me-2"></i>
+                Active Community
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Copyright -->
+        <hr class="my-4 bg-secondary" />
+        <div class="row">
+          <div class="col-md-6 text-center text-md-start">
+            <small class="text-white">
+              © <span th:text="${#dates.year(#dates.createNow())}">2024</span>
+              Roasted Arena. All rights reserved.
+            </small>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <small class="text-white">
+              Made with <i class="bi bi-heart-fill text-danger"></i>
+              by Group 3 of BPSDMP Komdigi Java Bootcamp
+            </small>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

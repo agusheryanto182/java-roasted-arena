@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- SEO Meta Tags -->
+    <meta
+      name="description"
+      content="Roasted Arena - Share your creations and get honest feedback from the community"
+    />
+    <meta
+      name="keywords"
+      content="feedback, roasting, toasting, creative feedback, design review"
+    />
+    <meta name="author" content="Roasted Arena" />
+
+    <!-- Page Title -->
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">
+      Roasted Arena
+    </title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" th:href="@{/images/favicon.ico}" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+    <!-- Page-specific CSS -->
+    <th:block layout:fragment="extra-css"></th:block>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <div th:replace="~{components/navbar :: navbar}"></div>
+
+    <!-- Main Content -->
+    <main>
+      <div layout:fragment="content">
+        <!-- Page content goes here -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="~{components/footer :: footer}"></div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- Custom JavaScript -->
+    <script th:src="@{/js/main.js}"></script>
+
+    <!-- Page-specific JS -->
+    <th:block layout:fragment="extra-js"></th:block>
+  </body>
+</html>

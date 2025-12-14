@@ -1,0 +1,52 @@
+# Test Configuration
+# Uses H2 in-memory database for unit tests
+# This overrides main application.yaml when running tests
+
+spring:
+  # Application name
+  application:
+    name: server-roasted-arena-test
+
+  # H2 In-Memory Database Configuration
+  datasource:
+    url: jdbc:h2:mem:testdb
+    username: root
+    password:
+    driver-class-name: org.h2.Driver
+
+  # JPA Configuration for Testing
+  jpa:
+    hibernate:
+      # create-drop: creates schema at start, drops at end
+      # Perfect for isolated tests
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        show_sql: true
+        format_sql: true
+
+  # Disable H2 Console for tests
+  h2:
+    console:
+      enabled: false
+
+  # MVC Configuration (same as main)
+  mvc:
+    servlet:
+      path: /api
+      throw-exception-if-no-handler-found: true
+  web:
+    resources:
+      add-mappings: false
+
+# Server Configuration
+server:
+  port: 8080
+
+# Disable Swagger for tests (faster startup)
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

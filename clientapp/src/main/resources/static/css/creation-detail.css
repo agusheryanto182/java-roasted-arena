@@ -1,0 +1,78 @@
+.creation-cover-image {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: var(--transition-normal);
+}
+
+.creation-cover-image:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.card-stat .display-4 {
+    font-size: 3.5rem;
+}
+
+.btn-check:checked+.btn-outline-danger {
+    background: var(--roast-gradient);
+    color: var(--white);
+    border-color: var(--roast-primary);
+    box-shadow: 0 4px 8px rgba(255, 107, 107, 0.4);
+}
+
+.btn-check:checked+.btn-outline-success {
+    background: var(--toast-gradient);
+    color: var(--white);
+    border-color: var(--toast-primary);
+    box-shadow: 0 4px 8px rgba(78, 205, 196, 0.4);
+}
+
+#feelLevelEmoji {
+    transition: transform 0.2s ease;
+}
+
+.feedback-card {
+    border-left: 5px solid var(--light-secondary);
+    transition: var(--transition-fast);
+    animation: fadeIn 0.5s ease;
+}
+
+.feedback-card:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+.feedback-card.roasting-border {
+    border-left-color: var(--roast-primary);
+}
+
+.feedback-card.tosting-border {
+    border-left-color: var(--toast-primary);
+}
+
+.feedback-timestamp {
+    font-style: italic;
+    white-space: nowrap;
+}
+
+.stars {
+    font-size: 1.1rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feedback-empty-state {
+    border: 2px dashed var(--light-secondary);
+    border-radius: var(--border-radius-md);
+}

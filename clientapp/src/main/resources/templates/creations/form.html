@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}">
+<head>
+    <title>Submit Creation - Roasted Arena</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <div class="text-center mb-4">
+                    <h1 class="display-5 fw-bold">Submit Your Creation</h1>
+                    <p class="lead text-muted">Share your work with the community and get roasted or toasted!</p>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4 p-md-5">
+
+                        <form id="creationForm" th:object="${newCreation}" novalidate>
+
+                            <div class="alert alert-danger d-none" role="alert" id="form-error-alert">
+                                An error occurred. Please try again.
+                            </div>
+
+                            <div class="row g-4">
+                                <div class="col-md-7">
+                                    <div class="mb-3">
+                                        <label for="ownerName" class="form-label">Owner Name</label>
+                                        <input type="text" class="form-control" id="ownerName" th:field="*{ownerName}"
+                                               required maxlength="50" placeholder="e.g., John Smith">
+                                        <div class="invalid-feedback" id="ownerName-error"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="title" class="form-label">Title</label>
+                                        <input type="text" class="form-control" id="title" th:field="*{title}"
+                                               required maxlength="255" placeholder="My Awesome Project">
+                                        <div class="d-flex justify-content-between">
+                                            <div class="invalid-feedback" id="title-error"></div>
+                                            <small class="form-text text-muted char-counter" id="title-counter">0/255</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="description" class="form-label">Description</label>
+                                        <textarea class="form-control" id="description" th:field="*{description}" rows="8"
+                                                  required maxlength="10000" placeholder="Describe your creation in detail..."></textarea>
+                                        <div class="d-flex justify-content-between">
+                                            <div class="invalid-feedback" id="description-error"></div>
+                                            <small class="form-text text-muted char-counter" id="description-counter">0/10000</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-5">
+                                    <div class="mb-3">
+                                        <label for="cover" class="form-label">Cover Image URL</label>
+                                        <input type="url" class="form-control" id="cover" th:field="*{cover}"
+                                               placeholder="https://example.com/image.png">
+                                        <div class="invalid-feedback" id="cover-error"></div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Image Preview</label>
+                                        <img src="https://via.placeholder.com/400x250?text=Image+Preview"
+                                             alt="Image Preview"
+                                             class="img-fluid rounded border"
+                                             id="coverPreview" />
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="link" class="form-label">External Link</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+                                            <input type="url" class="form-control" id="link" th:field="*{link}"
+                                                   placeholder="https://myproject.com">
+                                        </div>
+                                        <div class="invalid-feedback" id="link-error"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+                            <div class="d-flex justify-content-end gap-2">
+                                <a th:href="@{/}" class="btn btn-outline-secondary btn-lg">
+                                    Cancel
+                                </a>
+                                <button type="submit" class="btn btn-primary btn-lg" id="submitCreationBtn">
+                                    <i class="bi bi-check-lg me-2"></i> Submit Creation
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<th:block layout:fragment="extra-css">
+    <link rel="stylesheet" th:href="@{/css/creation-form.css}" />
+</th:block>
+
+<th:block layout:fragment="extra-js">
+    <script th:src="@{/js/creation-form.js}"></script>
+</th:block>
+
+</body>
+</html>

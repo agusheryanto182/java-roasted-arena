@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/base}">
+<head>
+    <title>Home - Roasted Arena</title>
+</head>
+<body>
+    
+    <!-- Main Content -->
+    <div layout:fragment="content">
+        
+        <!-- Hero Section -->
+        <section class="hero bg-gradient-primary text-white py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h1 class="display-4 fw-bold mb-4">
+                            Get <span class="text-warning">Roasted</span> or 
+                            <span class="text-info">Toasted</span>! 🔥🎉
+                        </h1>
+                        <p class="lead mb-4">
+                            Share your creative work and receive honest feedback from the community. 
+                            Whether you need constructive criticism or positive encouragement, 
+                            we've got you covered!
+                        </p>
+                        <div class="d-flex gap-3 flex-wrap">
+                            <a th:href="@{/creations/new}" class="btn btn-light btn-lg">
+                                <i class="bi bi-plus-circle me-2"></i>
+                                Submit Your Creation
+                            </a>
+                            <a th:href="@{/creations}" class="btn btn-outline-light btn-lg">
+                                <i class="bi bi-grid me-2"></i>
+                                Browse Creations
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 text-center">
+                        <div class="hero-image">
+                            <i class="bi bi-chat-left-quote display-1 mb-3"></i>
+                            <h3>Your feedback matters!</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="features py-5">
+            <div class="container">
+                <div class="row text-center mb-5">
+                    <div class="col-12">
+                        <h2 class="display-5 fw-bold mb-3">How It Works</h2>
+                        <p class="lead text-muted">
+                            Simple, honest feedback in three easy steps
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="row g-4">
+                    
+                    <!-- Step 1 -->
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-cloud-upload display-4 text-primary"></i>
+                                </div>
+                                <h4 class="card-title mb-3">1. Submit Your Work</h4>
+                                <p class="card-text text-muted">
+                                    Share your creative projects, designs, code, or any work 
+                                    you want feedback on. Add a title, description, and link.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-chat-dots display-4 text-success"></i>
+                                </div>
+                                <h4 class="card-title mb-3">2. Get Feedback</h4>
+                                <p class="card-text text-muted">
+                                    Community members review your work and provide either 
+                                    roasting (critical) or toasting (positive) feedback.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="col-md-4">
+                        <div class="card h-100 text-center border-0 shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="feature-icon mb-3">
+                                    <i class="bi bi-graph-up display-4 text-info"></i>
+                                </div>
+                                <h4 class="card-title mb-3">3. Improve & Grow</h4>
+                                <p class="card-text text-muted">
+                                    Use the feedback to improve your work, learn from the community, 
+                                    and grow your skills through honest critique.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- Feedback Types Section -->
+        <section class="feedback-types py-5 bg-light">
+            <div class="container">
+                <div class="row text-center mb-5">
+                    <div class="col-12">
+                        <h2 class="display-5 fw-bold mb-3">Two Types of Feedback</h2>
+                        <p class="lead text-muted">
+                            Choose the feedback style that works best for you
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="row g-4">
+                    
+                    <!-- Roasting -->
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0 shadow">
+                            <div class="card-body p-5">
+                                <div class="d-flex align-items-center mb-4">
+                                    <i class="bi bi-fire display-4 text-danger me-3"></i>
+                                    <div>
+                                        <h3 class="mb-0 text-gradient-roast">Roasting</h3>
+                                        <p class="text-muted mb-0">Honest, critical feedback</p>
+                                    </div>
+                                </div>
+                                <p class="mb-3">
+                                    Get brutally honest critique that highlights areas for improvement. 
+                                    Perfect for those who want to grow and aren't afraid of tough love.
+                                </p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-danger me-2"></i>
+                                        Constructive criticism
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-danger me-2"></i>
+                                        Points out flaws and issues
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-danger me-2"></i>
+                                        Helps identify weaknesses
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-danger me-2"></i>
+                                        Accelerates improvement
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Toasting -->
+                    <div class="col-lg-6">
+                        <div class="card h-100 border-0 shadow">
+                            <div class="card-body p-5">
+                                <div class="d-flex align-items-center mb-4">
+                                    <i class="bi bi-emoji-smile display-4 text-success me-3"></i>
+                                    <div>
+                                        <h3 class="mb-0 text-gradient-toast">Toasting</h3>
+                                        <p class="text-muted mb-0">Positive, encouraging feedback</p>
+                                    </div>
+                                </div>
+                                <p class="mb-3">
+                                    Receive positive reinforcement and encouragement. 
+                                    Great for boosting confidence and celebrating what's working well.
+                                </p>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Highlights strengths
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Positive encouragement
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Builds confidence
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-check-circle text-success me-2"></i>
+                                        Celebrates achievements
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="cta py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card bg-gradient-primary text-white border-0 shadow-lg">
+                            <div class="card-body text-center p-5">
+                                <h2 class="display-5 fw-bold mb-4">
+                                    Ready to Get Feedback?
+                                </h2>
+                                <p class="lead mb-4">
+                                    Join our community and start improving your work today!
+                                </p>
+                                <a th:href="@{/creations/new}" class="btn btn-light btn-lg">
+                                    <i class="bi bi-rocket-takeoff me-2"></i>
+                                    Submit Your First Creation
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,12 @@
+spring:
+  # project name
+  application:
+    name: client-roasted-arena
+
+# setup port
+server:
+  port: 8081
+
+# Backend API Configuration
+api:
+  base-url: http://localhost:8080

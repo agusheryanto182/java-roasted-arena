@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="card(fb)"
+     class="card feedback-card mb-3 shadow-sm"
+     th:classappend="${fb.type == 'ROASTING'} ? 'roasting-border' : 'tosting-border'"
+     th:data-feedback-id="${fb.id}">
+
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+                <span th:if="${fb.type == 'ROASTING'}" class="badge bg-danger-soft fw-bold">
+                    <i class="bi bi-fire me-1"></i> ROASTING
+                </span>
+                <span th:if="${fb.type == 'TOSTING'}" class="badge bg-success-soft fw-bold">
+                    <i class="bi bi-emoji-smile me-1"></i> TOSTING
+                </span>
+            </div>
+            <div class="stars text-warning" th:title="'Level: ' + ${fb.feelLevel} + '/5'">
+                <i class_`"bi bi-star-fill"` th:if="${fb.feelLevel >= 1}"></i> <i class_`"bi bi-star"` th:if="${fb.feelLevel < 1}"></i>
+                <i class_`"bi bi-star-fill"` th:if="${fb.feelLevel >= 2}"></i> <i class_`"bi bi-star"` th:if="${fb.feelLevel < 2}"></i>
+                <i class_`"bi bi-star-fill"` th:if="${fb.feelLevel >= 3}"></i> <i class_`"bi bi-star"` th:if="${fb.feelLevel < 3}"></i>
+                <i class_`"bi bi-star-fill"` th:if="${fb.feelLevel >= 4}"></i> <i class_`"bi bi-star"` th:if="${fb.feelLevel < 4}"></i>
+                <i class_`"bi bi-star-fill"` th:if="${fb.feelLevel >= 5}"></i> <i class_`"bi bi-star"` th:if="${fb.feelLevel < 5}"></i>
+            </div>
+        </div>
+
+        <p class="card-text" th:text="${fb.content}">Feedback content goes here.</p>
+
+        <small class="text-muted d-block text-end">
+            &mdash; <strong th:text="${fb.authorName}">Author</strong>
+            <span class="feedback-timestamp"
+                  th:data-timestamp="${fb.createdAt}"
+                  th:title="${#temporals.format(fb.createdAt, 'dd MMM yyyy HH:mm')}">
+                </span>
+        </small>
+    </div>
+</div>
+
+</body>
+</html>

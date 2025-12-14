@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+        <html xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layouts/base}">
+        <head>
+        <title>500 Error - Roasted Arena</title>
+    <th:block layout:fragment="extra-css">
+        <link rel="stylesheet" th:href="@{/css/error.css}" />
+    </th:block>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <div class="container py-5 text-center error-page-container">
+
+        <i class="bi bi-server display-1 text-danger"></i>
+
+        <h1 class="display-1 fw-bold" th:text="${statusCode}">500</h1>
+        <h2 class="display-4 fw-medium" th:text="${errorTitle}">Something went wrong</h2>
+        <p class="lead text-muted my-4" th:text="${errorDescription}">
+            We're experiencing some technical difficulties. Please try again soon.
+        </p>
+
+        <div class="d-flex justify-content-center gap-2">
+            <a th:href="@{/}" class="btn btn-primary btn-lg">
+                <i class="bi bi-house-door-fill me-2"></i>
+                Go to Homepage
+            </a>
+            <a href="javascript:location.reload();" class="btn btn-outline-secondary btn-lg">
+                <i class="bi bi-arrow-clockwise me-2"></i>
+                Retry
+            </a>
+        </div>
+
+        <div class="mt-4">
+            <small class="text-muted">If the problem persists, please
+                <a href="mailto:support@roastedarena.com">contact support</a>.
+            </small>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html></title>
+</head>
+<body>
+
+</body>
+</html>
